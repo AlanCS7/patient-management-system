@@ -1,0 +1,31 @@
+services:
+  patient-service-db:
+    image: postgres:18
+    container_name: patient-service-db
+    restart: always
+    environment:
+      POSTGRES_USER: admin_user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: db
+    volumes:
+      - patient-service-db-data:/var/lib/postgresql
+    networks:
+      - internal
+    ports:
+      - "5432:5432"
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      - internal
+
+volumes:
+  patient-service-db-data:
+
+networks:
+  internal:
+    driver: bridge
