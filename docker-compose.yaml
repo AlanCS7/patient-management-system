@@ -18,6 +18,17 @@ services:
       patient-service-db:
         condition: service_healthy
 
+  billing-service:
+    image: billing-service:latest
+    container_name: billing-service
+    restart: unless-stopped
+    build: ./billing-service
+    networks:
+      - internal
+    ports:
+      - "4001:4001"
+      - "9001:9001"
+
   patient-service-db:
     image: postgres:18
     container_name: patient-service-db
